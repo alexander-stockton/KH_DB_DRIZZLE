@@ -1,0 +1,3304 @@
+{
+  "id": "b7012840-3ae2-4f72-90b1-af5abdb688ef",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.Ability": {
+      "name": "Ability",
+      "schema": "",
+      "columns": {
+        "ability_id": {
+          "name": "ability_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ap_cost": {
+          "name": "ap_cost",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "shared": {
+          "name": "shared",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ability_shared_bool": {
+          "name": "ability_shared_bool",
+          "value": "\"Ability\".\"shared\" in (0, 1)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Ability_Localization": {
+      "name": "Ability_Localization",
+      "schema": "",
+      "columns": {
+        "ability_id": {
+          "name": "ability_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inventory_description": {
+          "name": "inventory_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Ability_Localization_ability_id_Ability_ability_id_fk": {
+          "name": "Ability_Localization_ability_id_Ability_ability_id_fk",
+          "tableFrom": "Ability_Localization",
+          "tableTo": "Ability",
+          "columnsFrom": [
+            "ability_id"
+          ],
+          "columnsTo": [
+            "ability_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Ability_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Ability_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Ability_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Ability_Localization_ability_id_locale_id_pk": {
+          "name": "Ability_Localization_ability_id_locale_id_pk",
+          "columns": [
+            "ability_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Ability_User": {
+      "name": "Ability_User",
+      "schema": "",
+      "columns": {
+        "ability_id": {
+          "name": "ability_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Ability_User_ability_id_Ability_ability_id_fk": {
+          "name": "Ability_User_ability_id_Ability_ability_id_fk",
+          "tableFrom": "Ability_User",
+          "tableTo": "Ability",
+          "columnsFrom": [
+            "ability_id"
+          ],
+          "columnsTo": [
+            "ability_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Ability_User_char_id_Character_char_id_fk": {
+          "name": "Ability_User_char_id_Character_char_id_fk",
+          "tableFrom": "Ability_User",
+          "tableTo": "Character",
+          "columnsFrom": [
+            "char_id"
+          ],
+          "columnsTo": [
+            "char_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Ability_User_ability_id_char_id_pk": {
+          "name": "Ability_User_ability_id_char_id_pk",
+          "columns": [
+            "ability_id",
+            "char_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Accessory": {
+      "name": "Accessory",
+      "schema": "",
+      "columns": {
+        "accessory_id": {
+          "name": "accessory_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "buy_price": {
+          "name": "buy_price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sell_price": {
+          "name": "sell_price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hp": {
+          "name": "hp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mp": {
+          "name": "mp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ap": {
+          "name": "ap",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "str": {
+          "name": "str",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "def": {
+          "name": "def",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exp": {
+          "name": "exp",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fire_resist": {
+          "name": "fire_resist",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blizzard_resist": {
+          "name": "blizzard_resist",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "thunder_resist": {
+          "name": "thunder_resist",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dark_resist": {
+          "name": "dark_resist",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Accessory_Localization": {
+      "name": "Accessory_Localization",
+      "schema": "",
+      "columns": {
+        "accessory_id": {
+          "name": "accessory_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Accessory_Localization_accessory_id_Accessory_accessory_id_fk": {
+          "name": "Accessory_Localization_accessory_id_Accessory_accessory_id_fk",
+          "tableFrom": "Accessory_Localization",
+          "tableTo": "Accessory",
+          "columnsFrom": [
+            "accessory_id"
+          ],
+          "columnsTo": [
+            "accessory_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Accessory_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Accessory_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Accessory_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Accessory_Localization_accessory_id_locale_id_pk": {
+          "name": "Accessory_Localization_accessory_id_locale_id_pk",
+          "columns": [
+            "accessory_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Area": {
+      "name": "Area",
+      "schema": "",
+      "columns": {
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "area_id": {
+          "name": "area_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Area_world_id_World_world_id_fk": {
+          "name": "Area_world_id_World_world_id_fk",
+          "tableFrom": "Area",
+          "tableTo": "World",
+          "columnsFrom": [
+            "world_id"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Area_world_id_area_id_pk": {
+          "name": "Area_world_id_area_id_pk",
+          "columns": [
+            "world_id",
+            "area_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "area_id_unique": {
+          "name": "area_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "area_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Area_Name": {
+      "name": "Area_Name",
+      "schema": "",
+      "columns": {
+        "area_id": {
+          "name": "area_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Area_Name_area_id_Area_area_id_fk": {
+          "name": "Area_Name_area_id_Area_area_id_fk",
+          "tableFrom": "Area_Name",
+          "tableTo": "Area",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "area_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Area_Name_locale_id_Localization_locale_id_fk": {
+          "name": "Area_Name_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Area_Name",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Area_Name_area_id_locale_id_pk": {
+          "name": "Area_Name_area_id_locale_id_pk",
+          "columns": [
+            "area_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Attack_Localization": {
+      "name": "Attack_Localization",
+      "schema": "",
+      "columns": {
+        "attack_id": {
+          "name": "attack_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Attack_Localization_attack_id_Stats_Attacks_attack_id_fk": {
+          "name": "Attack_Localization_attack_id_Stats_Attacks_attack_id_fk",
+          "tableFrom": "Attack_Localization",
+          "tableTo": "Stats_Attacks",
+          "columnsFrom": [
+            "attack_id"
+          ],
+          "columnsTo": [
+            "attack_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Attack_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Attack_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Attack_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Attack_Localization_attack_id_locale_id_pk": {
+          "name": "Attack_Localization_attack_id_locale_id_pk",
+          "columns": [
+            "attack_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Character": {
+      "name": "Character",
+      "schema": "",
+      "columns": {
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "stats_profile": {
+          "name": "stats_profile",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "techniques_profile": {
+          "name": "techniques_profile",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ally": {
+          "name": "ally",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weapon_id": {
+          "name": "weapon_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weapon": {
+          "name": "weapon",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Character_stats_profile_Stats_Profile_stat_profile_id_fk": {
+          "name": "Character_stats_profile_Stats_Profile_stat_profile_id_fk",
+          "tableFrom": "Character",
+          "tableTo": "Stats_Profile",
+          "columnsFrom": [
+            "stats_profile"
+          ],
+          "columnsTo": [
+            "stat_profile_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Character_weapon_id_Weapon_weapon_id_fk": {
+          "name": "Character_weapon_id_Weapon_weapon_id_fk",
+          "tableFrom": "Character",
+          "tableTo": "Weapon",
+          "columnsFrom": [
+            "weapon_id"
+          ],
+          "columnsTo": [
+            "weapon_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "character_ally_code": {
+          "name": "character_ally_code",
+          "value": "\"Character\".\"ally\" in (0, 1, 2)"
+        },
+        "character_weapon_code": {
+          "name": "character_weapon_code",
+          "value": "\"Character\".\"weapon\" is null or \"Character\".\"weapon\" in (0, 1, 2, 3)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Character_Metadata": {
+      "name": "Character_Metadata",
+      "schema": "",
+      "columns": {
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "origin": {
+          "name": "origin",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "species": {
+          "name": "species",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gender": {
+          "name": "gender",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Character_Metadata_char_id_Character_char_id_fk": {
+          "name": "Character_Metadata_char_id_Character_char_id_fk",
+          "tableFrom": "Character_Metadata",
+          "tableTo": "Character",
+          "columnsFrom": [
+            "char_id"
+          ],
+          "columnsTo": [
+            "char_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Character_Metadata_locale_id_Localization_locale_id_fk": {
+          "name": "Character_Metadata_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Character_Metadata",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Character_Metadata_char_id_locale_id_pk": {
+          "name": "Character_Metadata_char_id_locale_id_pk",
+          "columns": [
+            "char_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Character_Name": {
+      "name": "Character_Name",
+      "schema": "",
+      "columns": {
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Character_Name_char_id_Character_char_id_fk": {
+          "name": "Character_Name_char_id_Character_char_id_fk",
+          "tableFrom": "Character_Name",
+          "tableTo": "Character",
+          "columnsFrom": [
+            "char_id"
+          ],
+          "columnsTo": [
+            "char_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Character_Name_locale_id_Localization_locale_id_fk": {
+          "name": "Character_Name_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Character_Name",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Character_Name_char_id_locale_id_pk": {
+          "name": "Character_Name_char_id_locale_id_pk",
+          "columns": [
+            "char_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "character_name_unique": {
+          "name": "character_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "name"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.CharacterStats_Reward": {
+      "name": "CharacterStats_Reward",
+      "schema": "",
+      "columns": {
+        "stat_world_id": {
+          "name": "stat_world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "drop_chance": {
+          "name": "drop_chance",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "CharacterStats_Reward_stat_world_id_CharacterStats_World_stat_profile_id_fk": {
+          "name": "CharacterStats_Reward_stat_world_id_CharacterStats_World_stat_profile_id_fk",
+          "tableFrom": "CharacterStats_Reward",
+          "tableTo": "CharacterStats_World",
+          "columnsFrom": [
+            "stat_world_id"
+          ],
+          "columnsTo": [
+            "stat_profile_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "CharacterStats_Reward_item_id_Item_item_id_fk": {
+          "name": "CharacterStats_Reward_item_id_Item_item_id_fk",
+          "tableFrom": "CharacterStats_Reward",
+          "tableTo": "Item",
+          "columnsFrom": [
+            "item_id"
+          ],
+          "columnsTo": [
+            "item_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "CharacterStats_Reward_stat_world_id_item_id_pk": {
+          "name": "CharacterStats_Reward_stat_world_id_item_id_pk",
+          "columns": [
+            "stat_world_id",
+            "item_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "drop_chance_percent": {
+          "name": "drop_chance_percent",
+          "value": "\"CharacterStats_Reward\".\"drop_chance\" >= 0 and \"CharacterStats_Reward\".\"drop_chance\" <= 100"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.CharacterStats_World": {
+      "name": "CharacterStats_World",
+      "schema": "",
+      "columns": {
+        "stat_profile_id": {
+          "name": "stat_profile_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hp": {
+          "name": "hp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "str": {
+          "name": "str",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "def": {
+          "name": "def",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mp_rec": {
+          "name": "mp_rec",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exp": {
+          "name": "exp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "CharacterStats_World_stat_profile_id_Stats_Profile_stat_profile_id_fk": {
+          "name": "CharacterStats_World_stat_profile_id_Stats_Profile_stat_profile_id_fk",
+          "tableFrom": "CharacterStats_World",
+          "tableTo": "Stats_Profile",
+          "columnsFrom": [
+            "stat_profile_id"
+          ],
+          "columnsTo": [
+            "stat_profile_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "CharacterStats_World_world_id_World_world_id_fk": {
+          "name": "CharacterStats_World_world_id_World_world_id_fk",
+          "tableFrom": "CharacterStats_World",
+          "tableTo": "World",
+          "columnsFrom": [
+            "world_id"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Character_Voice_Actor": {
+      "name": "Character_Voice_Actor",
+      "schema": "",
+      "columns": {
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "va_id": {
+          "name": "va_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Character_Voice_Actor_char_id_Character_char_id_fk": {
+          "name": "Character_Voice_Actor_char_id_Character_char_id_fk",
+          "tableFrom": "Character_Voice_Actor",
+          "tableTo": "Character",
+          "columnsFrom": [
+            "char_id"
+          ],
+          "columnsTo": [
+            "char_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Character_Voice_Actor_va_id_Voice_Actor_va_id_fk": {
+          "name": "Character_Voice_Actor_va_id_Voice_Actor_va_id_fk",
+          "tableFrom": "Character_Voice_Actor",
+          "tableTo": "Voice_Actor",
+          "columnsFrom": [
+            "va_id"
+          ],
+          "columnsTo": [
+            "va_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Character_Voice_Actor_locale_id_Localization_locale_id_fk": {
+          "name": "Character_Voice_Actor_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Character_Voice_Actor",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Character_Voice_Actor_char_id_va_id_locale_id_pk": {
+          "name": "Character_Voice_Actor_char_id_va_id_locale_id_pk",
+          "columns": [
+            "char_id",
+            "va_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Enemy": {
+      "name": "Enemy",
+      "schema": "",
+      "columns": {
+        "enemy_id": {
+          "name": "enemy_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "artwork": {
+          "name": "artwork",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "boss": {
+          "name": "boss",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "enemy_boss_idx": {
+          "name": "enemy_boss_idx",
+          "columns": [
+            {
+              "expression": "boss",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "enemy_type_code": {
+          "name": "enemy_type_code",
+          "value": "\"Enemy\".\"type\" is null or \"Enemy\".\"type\" in (0, 1, 2)"
+        },
+        "enemy_boss_bool": {
+          "name": "enemy_boss_bool",
+          "value": "\"Enemy\".\"boss\" in (0, 1)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Enemy_Localization": {
+      "name": "Enemy_Localization",
+      "schema": "",
+      "columns": {
+        "enemy_id": {
+          "name": "enemy_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Enemy_Localization_enemy_id_Enemy_enemy_id_fk": {
+          "name": "Enemy_Localization_enemy_id_Enemy_enemy_id_fk",
+          "tableFrom": "Enemy_Localization",
+          "tableTo": "Enemy",
+          "columnsFrom": [
+            "enemy_id"
+          ],
+          "columnsTo": [
+            "enemy_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Enemy_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Enemy_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Enemy_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Enemy_Localization_enemy_id_locale_id_pk": {
+          "name": "Enemy_Localization_enemy_id_locale_id_pk",
+          "columns": [
+            "enemy_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Gummi_Block": {
+      "name": "Gummi_Block",
+      "schema": "",
+      "columns": {
+        "g_block_id": {
+          "name": "g_block_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "placement_limit": {
+          "name": "placement_limit",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "price": {
+          "name": "price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizeX": {
+          "name": "sizeX",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizeY": {
+          "name": "sizeY",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sizeZ": {
+          "name": "sizeZ",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "armor": {
+          "name": "armor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "power": {
+          "name": "power",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "handling": {
+          "name": "handling",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "shape": {
+          "name": "shape",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "gummi_shape_code": {
+          "name": "gummi_shape_code",
+          "value": "\"Gummi_Block\".\"shape\" is null or \"Gummi_Block\".\"shape\" between 0 and 7"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Gummi_Block_Localization": {
+      "name": "Gummi_Block_Localization",
+      "schema": "",
+      "columns": {
+        "g_block_id": {
+          "name": "g_block_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "availability": {
+          "name": "availability",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Gummi_Block_Localization_g_block_id_Gummi_Block_g_block_id_fk": {
+          "name": "Gummi_Block_Localization_g_block_id_Gummi_Block_g_block_id_fk",
+          "tableFrom": "Gummi_Block_Localization",
+          "tableTo": "Gummi_Block",
+          "columnsFrom": [
+            "g_block_id"
+          ],
+          "columnsTo": [
+            "g_block_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Gummi_Block_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Gummi_Block_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Gummi_Block_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Gummi_Block_Localization_g_block_id_locale_id_pk": {
+          "name": "Gummi_Block_Localization_g_block_id_locale_id_pk",
+          "columns": [
+            "g_block_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Gummi_Ship": {
+      "name": "Gummi_Ship",
+      "schema": "",
+      "columns": {
+        "g_ship_id": {
+          "name": "g_ship_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "route_source": {
+          "name": "route_source",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "route_dest": {
+          "name": "route_dest",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Gummi_Ship_route_source_World_world_id_fk": {
+          "name": "Gummi_Ship_route_source_World_world_id_fk",
+          "tableFrom": "Gummi_Ship",
+          "tableTo": "World",
+          "columnsFrom": [
+            "route_source"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Gummi_Ship_route_dest_World_world_id_fk": {
+          "name": "Gummi_Ship_route_dest_World_world_id_fk",
+          "tableFrom": "Gummi_Ship",
+          "tableTo": "World",
+          "columnsFrom": [
+            "route_dest"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Gummi_Ship_Localization": {
+      "name": "Gummi_Ship_Localization",
+      "schema": "",
+      "columns": {
+        "g_ship_id": {
+          "name": "g_ship_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "how_to_obtain": {
+          "name": "how_to_obtain",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Gummi_Ship_Localization_g_ship_id_Gummi_Ship_g_ship_id_fk": {
+          "name": "Gummi_Ship_Localization_g_ship_id_Gummi_Ship_g_ship_id_fk",
+          "tableFrom": "Gummi_Ship_Localization",
+          "tableTo": "Gummi_Ship",
+          "columnsFrom": [
+            "g_ship_id"
+          ],
+          "columnsTo": [
+            "g_ship_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Gummi_Ship_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Gummi_Ship_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Gummi_Ship_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Gummi_Ship_Localization_g_ship_id_locale_id_pk": {
+          "name": "Gummi_Ship_Localization_g_ship_id_locale_id_pk",
+          "columns": [
+            "g_ship_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Item": {
+      "name": "Item",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "rarity": {
+          "name": "rarity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "buy_price": {
+          "name": "buy_price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sell_price": {
+          "name": "sell_price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hp_up": {
+          "name": "hp_up",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "def_up": {
+          "name": "def_up",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mp_up": {
+          "name": "mp_up",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ap_up": {
+          "name": "ap_up",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consumable": {
+          "name": "consumable",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_item": {
+          "name": "key_item",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ingredient": {
+          "name": "ingredient",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "permanent": {
+          "name": "permanent",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "item_consumable_bool": {
+          "name": "item_consumable_bool",
+          "value": "\"Item\".\"consumable\" in (0, 1)"
+        },
+        "item_key_item_bool": {
+          "name": "item_key_item_bool",
+          "value": "\"Item\".\"key_item\" in (0, 1)"
+        },
+        "item_ingredient_bool": {
+          "name": "item_ingredient_bool",
+          "value": "\"Item\".\"ingredient\" in (0, 1)"
+        },
+        "item_permanent_bool": {
+          "name": "item_permanent_bool",
+          "value": "\"Item\".\"permanent\" in (0, 1)"
+        },
+        "item_buy_nonnegative": {
+          "name": "item_buy_nonnegative",
+          "value": "\"Item\".\"buy_price\" is null or \"Item\".\"buy_price\" >= 0"
+        },
+        "item_sell_nonnegative": {
+          "name": "item_sell_nonnegative",
+          "value": "\"Item\".\"sell_price\" is null or \"Item\".\"sell_price\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Item_Localization": {
+      "name": "Item_Localization",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "item_name_idx": {
+          "name": "item_name_idx",
+          "columns": [
+            {
+              "expression": "name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "Item_Localization_item_id_Item_item_id_fk": {
+          "name": "Item_Localization_item_id_Item_item_id_fk",
+          "tableFrom": "Item_Localization",
+          "tableTo": "Item",
+          "columnsFrom": [
+            "item_id"
+          ],
+          "columnsTo": [
+            "item_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Item_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Item_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Item_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Item_Localization_item_id_locale_id_pk": {
+          "name": "Item_Localization_item_id_locale_id_pk",
+          "columns": [
+            "item_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Item_Location": {
+      "name": "Item_Location",
+      "schema": "",
+      "columns": {
+        "area_id": {
+          "name": "area_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "how_to_obtain": {
+          "name": "how_to_obtain",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Item_Location_area_id_Area_area_id_fk": {
+          "name": "Item_Location_area_id_Area_area_id_fk",
+          "tableFrom": "Item_Location",
+          "tableTo": "Area",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "area_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Item_Location_item_id_Item_item_id_fk": {
+          "name": "Item_Location_item_id_Item_item_id_fk",
+          "tableFrom": "Item_Location",
+          "tableTo": "Item",
+          "columnsFrom": [
+            "item_id"
+          ],
+          "columnsTo": [
+            "item_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Item_Location_locale_id_Localization_locale_id_fk": {
+          "name": "Item_Location_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Item_Location",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Item_Location_area_id_item_id_locale_id_pk": {
+          "name": "Item_Location_area_id_item_id_locale_id_pk",
+          "columns": [
+            "area_id",
+            "item_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Journal_Category": {
+      "name": "Journal_Category",
+      "schema": "",
+      "columns": {
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Journal_Category_locale_id_Localization_locale_id_fk": {
+          "name": "Journal_Category_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Journal_Category",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Journal_Category_category_id_locale_id_pk": {
+          "name": "Journal_Category_category_id_locale_id_pk",
+          "columns": [
+            "category_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "journal_category_id_unique": {
+          "name": "journal_category_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "category_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Journal_Entry": {
+      "name": "Journal_Entry",
+      "schema": "",
+      "columns": {
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Journal_Entry_category_id_Journal_Category_category_id_fk": {
+          "name": "Journal_Entry_category_id_Journal_Category_category_id_fk",
+          "tableFrom": "Journal_Entry",
+          "tableTo": "Journal_Category",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "category_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Journal_Entry_category_id_title_pk": {
+          "name": "Journal_Entry_category_id_title_pk",
+          "columns": [
+            "category_id",
+            "title"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Localization": {
+      "name": "Localization",
+      "schema": "",
+      "columns": {
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "language": {
+          "name": "language",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Script_Section": {
+      "name": "Script_Section",
+      "schema": "",
+      "columns": {
+        "section_id": {
+          "name": "section_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Script_Section_locale_id_Localization_locale_id_fk": {
+          "name": "Script_Section_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Script_Section",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Script_Section_section_id_locale_id_pk": {
+          "name": "Script_Section_section_id_locale_id_pk",
+          "columns": [
+            "section_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "script_section_id_unique": {
+          "name": "script_section_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "section_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Section_Content": {
+      "name": "Section_Content",
+      "schema": "",
+      "columns": {
+        "section_id": {
+          "name": "section_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Section_Content_section_id_Script_Section_section_id_fk": {
+          "name": "Section_Content_section_id_Script_Section_section_id_fk",
+          "tableFrom": "Section_Content",
+          "tableTo": "Script_Section",
+          "columnsFrom": [
+            "section_id"
+          ],
+          "columnsTo": [
+            "section_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Section_Content_section_id_title_pk": {
+          "name": "Section_Content_section_id_title_pk",
+          "columns": [
+            "section_id",
+            "title"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Stats_Attacks": {
+      "name": "Stats_Attacks",
+      "schema": "",
+      "columns": {
+        "stat_profile_id": {
+          "name": "stat_profile_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attack_id": {
+          "name": "attack_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Stats_Attacks_stat_profile_id_Stats_Profile_stat_profile_id_fk": {
+          "name": "Stats_Attacks_stat_profile_id_Stats_Profile_stat_profile_id_fk",
+          "tableFrom": "Stats_Attacks",
+          "tableTo": "Stats_Profile",
+          "columnsFrom": [
+            "stat_profile_id"
+          ],
+          "columnsTo": [
+            "stat_profile_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Stats_Attacks_stat_profile_id_attack_id_pk": {
+          "name": "Stats_Attacks_stat_profile_id_attack_id_pk",
+          "columns": [
+            "stat_profile_id",
+            "attack_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "attack_id_unique": {
+          "name": "attack_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "attack_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Stats_Profile": {
+      "name": "Stats_Profile",
+      "schema": "",
+      "columns": {
+        "stat_profile_id": {
+          "name": "stat_profile_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "enemy_id": {
+          "name": "enemy_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "artwork": {
+          "name": "artwork",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weapon_def": {
+          "name": "weapon_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fire_def": {
+          "name": "fire_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "blizzard_def": {
+          "name": "blizzard_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "thunder_def": {
+          "name": "thunder_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "percentage_def": {
+          "name": "percentage_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stop_def": {
+          "name": "stop_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ko_def": {
+          "name": "ko_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "other_def": {
+          "name": "other_def",
+          "type": "numeric(4, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Stats_Profile_enemy_id_Enemy_enemy_id_fk": {
+          "name": "Stats_Profile_enemy_id_Enemy_enemy_id_fk",
+          "tableFrom": "Stats_Profile",
+          "tableTo": "Enemy",
+          "columnsFrom": [
+            "enemy_id"
+          ],
+          "columnsTo": [
+            "enemy_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "stats_profile_one_owner": {
+          "name": "stats_profile_one_owner",
+          "value": "(\"Stats_Profile\".\"enemy_id\" is null) <> (\"Stats_Profile\".\"char_id\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Synthesis_LineItem": {
+      "name": "Synthesis_LineItem",
+      "schema": "",
+      "columns": {
+        "recipe_id": {
+          "name": "recipe_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Synthesis_LineItem_recipe_id_Synthesis_Recipe_recipe_id_fk": {
+          "name": "Synthesis_LineItem_recipe_id_Synthesis_Recipe_recipe_id_fk",
+          "tableFrom": "Synthesis_LineItem",
+          "tableTo": "Synthesis_Recipe",
+          "columnsFrom": [
+            "recipe_id"
+          ],
+          "columnsTo": [
+            "recipe_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Synthesis_LineItem_item_id_Item_item_id_fk": {
+          "name": "Synthesis_LineItem_item_id_Item_item_id_fk",
+          "tableFrom": "Synthesis_LineItem",
+          "tableTo": "Item",
+          "columnsFrom": [
+            "item_id"
+          ],
+          "columnsTo": [
+            "item_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Synthesis_LineItem_recipe_id_item_id_pk": {
+          "name": "Synthesis_LineItem_recipe_id_item_id_pk",
+          "columns": [
+            "recipe_id",
+            "item_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Synthesis_List": {
+      "name": "Synthesis_List",
+      "schema": "",
+      "columns": {
+        "list_id": {
+          "name": "list_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "unlock_after": {
+          "name": "unlock_after",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Synthesis_Recipe": {
+      "name": "Synthesis_Recipe",
+      "schema": "",
+      "columns": {
+        "recipe_id": {
+          "name": "recipe_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "list_id": {
+          "name": "list_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reward_item_id": {
+          "name": "reward_item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reward_accessory_id": {
+          "name": "reward_accessory_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reward_weapon_id": {
+          "name": "reward_weapon_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Synthesis_Recipe_list_id_Synthesis_List_list_id_fk": {
+          "name": "Synthesis_Recipe_list_id_Synthesis_List_list_id_fk",
+          "tableFrom": "Synthesis_Recipe",
+          "tableTo": "Synthesis_List",
+          "columnsFrom": [
+            "list_id"
+          ],
+          "columnsTo": [
+            "list_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Synthesis_Recipe_reward_item_id_Item_item_id_fk": {
+          "name": "Synthesis_Recipe_reward_item_id_Item_item_id_fk",
+          "tableFrom": "Synthesis_Recipe",
+          "tableTo": "Item",
+          "columnsFrom": [
+            "reward_item_id"
+          ],
+          "columnsTo": [
+            "item_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Synthesis_Recipe_reward_accessory_id_Accessory_accessory_id_fk": {
+          "name": "Synthesis_Recipe_reward_accessory_id_Accessory_accessory_id_fk",
+          "tableFrom": "Synthesis_Recipe",
+          "tableTo": "Accessory",
+          "columnsFrom": [
+            "reward_accessory_id"
+          ],
+          "columnsTo": [
+            "accessory_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Synthesis_Recipe_reward_weapon_id_Weapon_weapon_id_fk": {
+          "name": "Synthesis_Recipe_reward_weapon_id_Weapon_weapon_id_fk",
+          "tableFrom": "Synthesis_Recipe",
+          "tableTo": "Weapon",
+          "columnsFrom": [
+            "reward_weapon_id"
+          ],
+          "columnsTo": [
+            "weapon_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "Synthesis_Recipe_reward_item_id_unique": {
+          "name": "Synthesis_Recipe_reward_item_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reward_item_id"
+          ]
+        },
+        "Synthesis_Recipe_reward_accessory_id_unique": {
+          "name": "Synthesis_Recipe_reward_accessory_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reward_accessory_id"
+          ]
+        },
+        "Synthesis_Recipe_reward_weapon_id_unique": {
+          "name": "Synthesis_Recipe_reward_weapon_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reward_weapon_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "synthesis_one_reward": {
+          "name": "synthesis_one_reward",
+          "value": "(case when \"Synthesis_Recipe\".\"reward_item_id\" is null then 0 else 1 end\n        + case when \"Synthesis_Recipe\".\"reward_accessory_id\" is null then 0 else 1 end\n        + case when \"Synthesis_Recipe\".\"reward_weapon_id\" is null then 0 else 1 end) = 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Trinity_Mark": {
+      "name": "Trinity_Mark",
+      "schema": "",
+      "columns": {
+        "area_id": {
+          "name": "area_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reward": {
+          "name": "reward",
+          "type": "varchar(105)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "location": {
+          "name": "location",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "color": {
+          "name": "color",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Trinity_Mark_area_id_Area_area_id_fk": {
+          "name": "Trinity_Mark_area_id_Area_area_id_fk",
+          "tableFrom": "Trinity_Mark",
+          "tableTo": "Area",
+          "columnsFrom": [
+            "area_id"
+          ],
+          "columnsTo": [
+            "area_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Trinity_Mark_locale_id_Localization_locale_id_fk": {
+          "name": "Trinity_Mark_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Trinity_Mark",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Trinity_Mark_area_id_locale_id_reward_pk": {
+          "name": "Trinity_Mark_area_id_locale_id_reward_pk",
+          "columns": [
+            "area_id",
+            "locale_id",
+            "reward"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "trinity_color_code": {
+          "name": "trinity_color_code",
+          "value": "\"Trinity_Mark\".\"color\" in (0, 1, 2, 3, 4)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Voice_Actor": {
+      "name": "Voice_Actor",
+      "schema": "",
+      "columns": {
+        "va_id": {
+          "name": "va_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Walkthrough": {
+      "name": "Walkthrough",
+      "schema": "",
+      "columns": {
+        "walkthrough_id": {
+          "name": "walkthrough_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "visit_num": {
+          "name": "visit_num",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Walkthrough_world_id_World_world_id_fk": {
+          "name": "Walkthrough_world_id_World_world_id_fk",
+          "tableFrom": "Walkthrough",
+          "tableTo": "World",
+          "columnsFrom": [
+            "world_id"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Walkthrough_walkthrough_id_visit_num_pk": {
+          "name": "Walkthrough_walkthrough_id_visit_num_pk",
+          "columns": [
+            "walkthrough_id",
+            "visit_num"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "walkthrough_id_unique": {
+          "name": "walkthrough_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "walkthrough_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Walkthrough_Boss": {
+      "name": "Walkthrough_Boss",
+      "schema": "",
+      "columns": {
+        "walkthrough_id": {
+          "name": "walkthrough_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enemy_id": {
+          "name": "enemy_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Walkthrough_Boss_walkthrough_id_Walkthrough_walkthrough_id_fk": {
+          "name": "Walkthrough_Boss_walkthrough_id_Walkthrough_walkthrough_id_fk",
+          "tableFrom": "Walkthrough_Boss",
+          "tableTo": "Walkthrough",
+          "columnsFrom": [
+            "walkthrough_id"
+          ],
+          "columnsTo": [
+            "walkthrough_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Walkthrough_Boss_enemy_id_Enemy_enemy_id_fk": {
+          "name": "Walkthrough_Boss_enemy_id_Enemy_enemy_id_fk",
+          "tableFrom": "Walkthrough_Boss",
+          "tableTo": "Enemy",
+          "columnsFrom": [
+            "enemy_id"
+          ],
+          "columnsTo": [
+            "enemy_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Walkthrough_Boss_walkthrough_id_enemy_id_pk": {
+          "name": "Walkthrough_Boss_walkthrough_id_enemy_id_pk",
+          "columns": [
+            "walkthrough_id",
+            "enemy_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Walkthrough_Content": {
+      "name": "Walkthrough_Content",
+      "schema": "",
+      "columns": {
+        "section_id": {
+          "name": "section_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Walkthrough_Content_section_id_Walkthrough_Section_section_id_fk": {
+          "name": "Walkthrough_Content_section_id_Walkthrough_Section_section_id_fk",
+          "tableFrom": "Walkthrough_Content",
+          "tableTo": "Walkthrough_Section",
+          "columnsFrom": [
+            "section_id"
+          ],
+          "columnsTo": [
+            "section_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Walkthrough_Content_section_id_title_pk": {
+          "name": "Walkthrough_Content_section_id_title_pk",
+          "columns": [
+            "section_id",
+            "title"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Walkthrough_Enemy": {
+      "name": "Walkthrough_Enemy",
+      "schema": "",
+      "columns": {
+        "walkthrough_id": {
+          "name": "walkthrough_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enemy_id": {
+          "name": "enemy_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Walkthrough_Enemy_walkthrough_id_Walkthrough_walkthrough_id_fk": {
+          "name": "Walkthrough_Enemy_walkthrough_id_Walkthrough_walkthrough_id_fk",
+          "tableFrom": "Walkthrough_Enemy",
+          "tableTo": "Walkthrough",
+          "columnsFrom": [
+            "walkthrough_id"
+          ],
+          "columnsTo": [
+            "walkthrough_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Walkthrough_Enemy_enemy_id_Enemy_enemy_id_fk": {
+          "name": "Walkthrough_Enemy_enemy_id_Enemy_enemy_id_fk",
+          "tableFrom": "Walkthrough_Enemy",
+          "tableTo": "Enemy",
+          "columnsFrom": [
+            "enemy_id"
+          ],
+          "columnsTo": [
+            "enemy_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Walkthrough_Enemy_walkthrough_id_enemy_id_pk": {
+          "name": "Walkthrough_Enemy_walkthrough_id_enemy_id_pk",
+          "columns": [
+            "walkthrough_id",
+            "enemy_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Walkthrough_Reward": {
+      "name": "Walkthrough_Reward",
+      "schema": "",
+      "columns": {
+        "walkthrough_id": {
+          "name": "walkthrough_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "reward_item_id": {
+          "name": "reward_item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reward_accessory_id": {
+          "name": "reward_accessory_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reward_weapon_id": {
+          "name": "reward_weapon_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Walkthrough_Reward_walkthrough_id_Walkthrough_walkthrough_id_fk": {
+          "name": "Walkthrough_Reward_walkthrough_id_Walkthrough_walkthrough_id_fk",
+          "tableFrom": "Walkthrough_Reward",
+          "tableTo": "Walkthrough",
+          "columnsFrom": [
+            "walkthrough_id"
+          ],
+          "columnsTo": [
+            "walkthrough_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Walkthrough_Reward_reward_item_id_Item_item_id_fk": {
+          "name": "Walkthrough_Reward_reward_item_id_Item_item_id_fk",
+          "tableFrom": "Walkthrough_Reward",
+          "tableTo": "Item",
+          "columnsFrom": [
+            "reward_item_id"
+          ],
+          "columnsTo": [
+            "item_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Walkthrough_Reward_reward_accessory_id_Accessory_accessory_id_fk": {
+          "name": "Walkthrough_Reward_reward_accessory_id_Accessory_accessory_id_fk",
+          "tableFrom": "Walkthrough_Reward",
+          "tableTo": "Accessory",
+          "columnsFrom": [
+            "reward_accessory_id"
+          ],
+          "columnsTo": [
+            "accessory_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Walkthrough_Reward_reward_weapon_id_Weapon_weapon_id_fk": {
+          "name": "Walkthrough_Reward_reward_weapon_id_Weapon_weapon_id_fk",
+          "tableFrom": "Walkthrough_Reward",
+          "tableTo": "Weapon",
+          "columnsFrom": [
+            "reward_weapon_id"
+          ],
+          "columnsTo": [
+            "weapon_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "Walkthrough_Reward_reward_item_id_unique": {
+          "name": "Walkthrough_Reward_reward_item_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reward_item_id"
+          ]
+        },
+        "Walkthrough_Reward_reward_accessory_id_unique": {
+          "name": "Walkthrough_Reward_reward_accessory_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reward_accessory_id"
+          ]
+        },
+        "Walkthrough_Reward_reward_weapon_id_unique": {
+          "name": "Walkthrough_Reward_reward_weapon_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reward_weapon_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "walkthrough_one_reward": {
+          "name": "walkthrough_one_reward",
+          "value": "(case when \"Walkthrough_Reward\".\"reward_item_id\" is null then 0 else 1 end\n        + case when \"Walkthrough_Reward\".\"reward_accessory_id\" is null then 0 else 1 end\n        + case when \"Walkthrough_Reward\".\"reward_weapon_id\" is null then 0 else 1 end) <= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Walkthrough_Section": {
+      "name": "Walkthrough_Section",
+      "schema": "",
+      "columns": {
+        "walkthrough_id": {
+          "name": "walkthrough_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "section_id": {
+          "name": "section_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Walkthrough_Section_walkthrough_id_Walkthrough_walkthrough_id_fk": {
+          "name": "Walkthrough_Section_walkthrough_id_Walkthrough_walkthrough_id_fk",
+          "tableFrom": "Walkthrough_Section",
+          "tableTo": "Walkthrough",
+          "columnsFrom": [
+            "walkthrough_id"
+          ],
+          "columnsTo": [
+            "walkthrough_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Walkthrough_Section_locale_id_Localization_locale_id_fk": {
+          "name": "Walkthrough_Section_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Walkthrough_Section",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Walkthrough_Section_walkthrough_id_section_id_locale_id_pk": {
+          "name": "Walkthrough_Section_walkthrough_id_section_id_locale_id_pk",
+          "columns": [
+            "walkthrough_id",
+            "section_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "walkthrough_section_id_unique": {
+          "name": "walkthrough_section_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "section_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.Weapon": {
+      "name": "Weapon",
+      "schema": "",
+      "columns": {
+        "weapon_id": {
+          "name": "weapon_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "token": {
+          "name": "token",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "str": {
+          "name": "str",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mp": {
+          "name": "mp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "crit_rate": {
+          "name": "crit_rate",
+          "type": "numeric(3, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "crit_bonus": {
+          "name": "crit_bonus",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recoil": {
+          "name": "recoil",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "length": {
+          "name": "length",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "size": {
+          "name": "size",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "type": {
+          "name": "type",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "buy_price": {
+          "name": "buy_price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sell_price": {
+          "name": "sell_price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "weapon_type_code": {
+          "name": "weapon_type_code",
+          "value": "\"Weapon\".\"type\" in (0, 1, 2, 3)"
+        },
+        "weapon_length_code": {
+          "name": "weapon_length_code",
+          "value": "\"Weapon\".\"length\" is null or \"Weapon\".\"length\" in (0, 1, 2)"
+        },
+        "weapon_size_code": {
+          "name": "weapon_size_code",
+          "value": "\"Weapon\".\"size\" is null or \"Weapon\".\"size\" in (0, 1, 2)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.Weapon_Localization": {
+      "name": "Weapon_Localization",
+      "schema": "",
+      "columns": {
+        "weapon_id": {
+          "name": "weapon_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "Weapon_Localization_weapon_id_Weapon_weapon_id_fk": {
+          "name": "Weapon_Localization_weapon_id_Weapon_weapon_id_fk",
+          "tableFrom": "Weapon_Localization",
+          "tableTo": "Weapon",
+          "columnsFrom": [
+            "weapon_id"
+          ],
+          "columnsTo": [
+            "weapon_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "Weapon_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "Weapon_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "Weapon_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "Weapon_Localization_weapon_id_locale_id_pk": {
+          "name": "Weapon_Localization_weapon_id_locale_id_pk",
+          "columns": [
+            "weapon_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.World": {
+      "name": "World",
+      "schema": "",
+      "columns": {
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "artwork": {
+          "name": "artwork",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.World_Char_Inclusion": {
+      "name": "World_Char_Inclusion",
+      "schema": "",
+      "columns": {
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "char_id": {
+          "name": "char_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "World_Char_Inclusion_world_id_World_world_id_fk": {
+          "name": "World_Char_Inclusion_world_id_World_world_id_fk",
+          "tableFrom": "World_Char_Inclusion",
+          "tableTo": "World",
+          "columnsFrom": [
+            "world_id"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "World_Char_Inclusion_char_id_Character_char_id_fk": {
+          "name": "World_Char_Inclusion_char_id_Character_char_id_fk",
+          "tableFrom": "World_Char_Inclusion",
+          "tableTo": "Character",
+          "columnsFrom": [
+            "char_id"
+          ],
+          "columnsTo": [
+            "char_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "World_Char_Inclusion_world_id_char_id_pk": {
+          "name": "World_Char_Inclusion_world_id_char_id_pk",
+          "columns": [
+            "world_id",
+            "char_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.World_Enemy_Inclusion": {
+      "name": "World_Enemy_Inclusion",
+      "schema": "",
+      "columns": {
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enemy_id": {
+          "name": "enemy_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "World_Enemy_Inclusion_world_id_World_world_id_fk": {
+          "name": "World_Enemy_Inclusion_world_id_World_world_id_fk",
+          "tableFrom": "World_Enemy_Inclusion",
+          "tableTo": "World",
+          "columnsFrom": [
+            "world_id"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "World_Enemy_Inclusion_enemy_id_Enemy_enemy_id_fk": {
+          "name": "World_Enemy_Inclusion_enemy_id_Enemy_enemy_id_fk",
+          "tableFrom": "World_Enemy_Inclusion",
+          "tableTo": "Enemy",
+          "columnsFrom": [
+            "enemy_id"
+          ],
+          "columnsTo": [
+            "enemy_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "World_Enemy_Inclusion_world_id_enemy_id_pk": {
+          "name": "World_Enemy_Inclusion_world_id_enemy_id_pk",
+          "columns": [
+            "world_id",
+            "enemy_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.World_Localization": {
+      "name": "World_Localization",
+      "schema": "",
+      "columns": {
+        "world_id": {
+          "name": "world_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale_id": {
+          "name": "locale_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "logo": {
+          "name": "logo",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "origin": {
+          "name": "origin",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "World_Localization_world_id_World_world_id_fk": {
+          "name": "World_Localization_world_id_World_world_id_fk",
+          "tableFrom": "World_Localization",
+          "tableTo": "World",
+          "columnsFrom": [
+            "world_id"
+          ],
+          "columnsTo": [
+            "world_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "World_Localization_locale_id_Localization_locale_id_fk": {
+          "name": "World_Localization_locale_id_Localization_locale_id_fk",
+          "tableFrom": "World_Localization",
+          "tableTo": "Localization",
+          "columnsFrom": [
+            "locale_id"
+          ],
+          "columnsTo": [
+            "locale_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "World_Localization_world_id_locale_id_pk": {
+          "name": "World_Localization_world_id_locale_id_pk",
+          "columns": [
+            "world_id",
+            "locale_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {
+    "public.party_loadout": {
+      "columns": {
+        "character_name": {
+          "name": "character_name",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weapon_name": {
+          "name": "weapon_name",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weapon_str": {
+          "name": "weapon_str",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ability_name": {
+          "name": "ability_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "name": "party_loadout",
+      "schema": "public",
+      "isExisting": true,
+      "materialized": false
+    }
+  },
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

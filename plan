@@ -1,0 +1,29 @@
+1. Using Drizzle ORM, create a database with the tables and columns from `./DB final proj.drawio` and `./Class Attribute Descriptions.txt`
+    Include a CHECK or UNIQUE constraint.
+    Include an INDEX.
+
+2. Use https://kingdomhearts.fandom.com/wiki/Kingdom_Hearts_(game) to populate the database.
+    - Do this through either the ORM or terminal commands.
+    - Database does not need to contain the entirety of the wiki. However, each table should have 3+ rows unless there is a good reason not to.
+
+3. Include the following in the ORM:
+    - CRUD operations
+    - A query with multiple joins
+    - Access to a VIEW
+    - Access to a STORED PROCEDURE
+    - Terminal commands (including a help command) to access the database via CLI
+    - Large dataset (2000+ rows) with legitimate data imported from the API or external sources
+
+4. Build a markdown file that describes the infrastructure of the project.
+    - one file showing an ASCII art diagram of the database (based on the xml of `./DB final proj.drawio`)
+    - one file showing an ASCII art diagram of the file and folder structure of the project
+    - one file describing the purpose of each file and folder
+    - one file describing how each file and folder contributes to the project goals
+        - project description: "in this project, you will design, implement, populate, and visualize a RDBMS"
+        - project goals: "the goal of this project is to design, implement, populate, and visualize a RDBMS"
+        - project solution: "the technology stack for this project are as follows:
+            - Drizzle ORM -- how the Kingdom Hearts schema becomes a database. src/db/schema.ts defines the tables, checks, unique constraints, and indexes, and Drizzle Kit writes the migration in drizzle/.
+            - Node.js -- the program itself. npm run kh starts src/cli.ts, which reads commands, runs SQL, and prints ASCII tables.
+            - PostgreSQL -- the database. The app uses PGlite, which is PostgreSQL embedded in the process and stored under data/kh, so there is no separate server.
+            - Description -- This project builds and queries a Kingdom Hearts relational database from the terminal. Run npm install once, then npm run setup to create the schema and load Kingdom Hearts wiki data into the embedded PostgreSQL database in data/kh. Run npm run kh to open a prompt where you can count rows, read tables, run SELECT, INSERT, UPDATE, and DELETE, open the party-loadout view, call the shop-price procedure, and create or change voice actors. Type help to print every command, Shift+Enter to continue a SQL statement onto the next line, and quit or exit to close the program. Results are printed as ASCII tables.
+    - all files should go into a folder called `/presentation`.

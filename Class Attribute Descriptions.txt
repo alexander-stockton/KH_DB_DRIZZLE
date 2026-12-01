@@ -1,0 +1,339 @@
+Accessory_Localization:
+    accessory_id    INTEGER         Primary Key     Foreign Key     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(20)                                    [plaintext accessory name]
+    description     NVARCHAR(255)                                   [plaintext accessory description]
+    [compound primary key of accessory_id + locale_id]
+
+Accessory
+    accessory_id    INTEGER         Primary Key     [Unique Identifier]
+    buy_price       INTEGER                         [price in shop to buy accessory]
+    sell_price      INTEGER                         [reward in shop from selling accessory]
+    hp              INTEGER                         [health bonus for equipping]
+    mp              INTEGER                         [mana bonus for equipping]
+    ap              INTEGER                         [ability-boost bonus for equipping]
+    str             INTEGER                         [strength bonus for equipping]
+    def             INTEGER                         [defense bonus for equipping]
+    exp             DECIMAL(5,2)                    [exp multiplier bonus for equipping]
+    fire_resist     DECIMAL(5,2)                    [percent bonus for elemental resistance]
+    blizzard_resist DECIMAL(5,2)                    [percent bonus for elemental resistance]
+    thunder_resist  DECIMAL(5,2)                    [percent bonus for elemental resistance]
+    dark_resist     DECIMAL(5,2)                    [percent bonus for elemental resistance]
+
+
+Item_Localization:
+    item_id         INTEGER         Primary Key     Foreign Key     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(20)                                    [plaintext item name]
+    description     NVARCHAR(255)                                   [plaintext item description]
+    [compound primary key of item_id + locale_id]
+
+Item
+    item_id         INTEGER     Primary Key                     [Unique Identifier]
+    rarity          INTEGER     Nullable                        [rarity tier]
+    buy_price       INTEGER     Nullable                        [price in shop to buy item]
+    sell_price      INTEGER     Nullable                        [reward in shop from selling item]
+    hp_up           INTEGER     Nullable                        [health bonus for equipping]
+    def_up          INTEGER     Nullable                        [defense bonus for equipping]
+    mp_up           INTEGER     Nullable                        [mana bonus for equipping]
+    ap_up           INTEGER     Nullable                        [ability-boost bonus for equipping]
+    consumable      TINYINT                                     [does this disappear after use? boolean; 0=false 1=true]
+    key_item        TINYINT                                     [is this a story-critical item? boolean; 0=false 1=true]
+    ingredient      TINYINT                                     [can this be used in synthesis? boolean; 0=false 1=true]
+    permanent       TINYINT                                     [are these boosts permanent? boolean; 0=false 1=true]
+                                                                [only permanent effects surpass current maximum values]
+
+
+Weapon_Localization:
+    weapon_id       INTEGER         Primary Key     Foreign Key     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(20)                                    [plaintext weapon name]
+    description     NVARCHAR(255)                                   [plaintext weapon description]
+    [compound primary key of weapon_id + locale_id]
+
+Weapon
+    weapon_id       INTEGER         Primary Key     [Unique Identifier]
+    token           BLOB            Nullable        [weapon image (if it exists)]
+    str             INTEGER                         [strength bonus for equipping]
+    mp              INTEGER                         [mana bonus for equipping]
+    crit_rate       DECIMAL(3,2)    Nullable        [critical-hit chance; null means every hit is a critical (Wishing Star)]
+    crit_bonus      INT             Nullable        [extra damage on a critical hit]
+    recoil          INT             Nullable        [recoil stat]
+    length          TINYINT         Nullable        [0=short, 1=medium, 2=long]
+    size            TINYINT         Nullable        [0=small, 1=medium, 2=large]
+    type            TINYINT                         [0=special, 1=shield, 2=wand, 3=keyblade]
+    buy_price       INT             Nullable        [price in shop to buy weapon]
+    sell_price      INT             Nullable        [reward in shop from selling weapon]
+
+
+Localization:
+    locale_id       INTEGER         Primary Key     [Language Code]
+    language        NVARCHAR(10)                    [language name]
+
+
+Character:
+    char_id             INTEGER     Primary Key                     [Unique Identifier]
+    stats_profile       INTEGER     Foreign Key     Nullable        [references Stats_Profile]
+    techniques_profile  INTEGER     Foreign Key     Nullable        [FK; no target table is drawn on the diagram]
+    ally                TINYINT                                     [0=neutral, 1=ally, 2=enemy]
+    weapon_id           INTEGER     Foreign Key     Nullable        [equipped weapon; null = no weapon row]
+    weapon              TINYINT                     Nullable        [null=no weapon, 0=any keyblade, 1=character-specific weapon, 2=any wand, 3=any shield]
+
+Character_Name:
+    char_id         INTEGER         Primary Key     Foreign Key     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(30)                    Unique          [plaintext character name]
+    [compound primary key of char_id + locale_id]
+
+Character_Voice_Actor:
+    char_id         INTEGER         Primary Key     Foreign Key     [Unique Identifier]
+    va_id           INTEGER         Primary Key     Foreign Key     [voice actor]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    [compound primary key of char_id + va_id + locale_id]
+
+Voice_Actor:
+    va_id           INTEGER         Primary Key     [Unique Identifier]
+    name            NVARCHAR(30)                    [plaintext voice actor name]
+
+Character_Metadata:
+    char_id         INTEGER         Primary Key     Foreign Key     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    origin          NVARCHAR(50)                                    [where the character is from]
+    species         NVARCHAR(30)                                    [species]
+    gender          NVARCHAR(20)                                    [gender]
+    [compound primary key of char_id + locale_id]
+
+
+Ability:
+    ability_id      INTEGER         Primary Key     [Unique Identifier]
+    ap_cost         INTEGER                         [AP required to equip]
+    shared          TINYINT                         [can this ability be shared? boolean; 0=false 1=true]
+
+Ability_User:
+    ability_id      INTEGER         Primary Key     Foreign Key     [ability]
+    char_id         INTEGER         Primary Key     Foreign Key     [character who can use it]
+    [compound primary key of ability_id + char_id]
+
+Ability_Localization:
+    ability_id              INTEGER     Primary Key     Foreign Key     [ability]
+    locale_id               INTEGER     Primary Key     Foreign Key     [Language Code]
+    inventory_description   TEXT                                        [plaintext ability description]
+    [compound primary key of ability_id + locale_id]
+
+
+Stats_Profile:
+    stat_profile_id INTEGER         Primary Key                     [Unique Identifier]
+    enemy_id        INTEGER         Primary Key     Foreign Key     Nullable    [enemy this profile belongs to]
+    char_id         INTEGER         Primary Key     Foreign Key     Nullable    [character this profile belongs to]
+    artwork         BLOB                            Nullable        [profile image]
+    weapon_def      DECIMAL(4,2)                                    [defense against weapon damage]
+    fire_def        DECIMAL(4,2)                                    [defense against fire]
+    blizzard_def    DECIMAL(4,2)                                    [defense against blizzard]
+    thunder_def     DECIMAL(4,2)                                    [defense against thunder]
+    percentage_def  DECIMAL(4,2)                                    [defense against percentage damage]
+    stop_def        DECIMAL(4,2)                                    [defense against stop]
+    ko_def          DECIMAL(4,2)                                    [defense against instant KO]
+    other_def       DECIMAL(4,2)                                    [defense against other damage]
+    [compound primary key of stat_profile_id + enemy_id + char_id; enemy_id and char_id are nullable]
+
+CharacterStats_World:
+    stat_profile_id INTEGER         Primary Key     Foreign Key     [stats profile]
+    world_id        INTEGER                         Foreign Key     [world these stats apply in]
+    hp              INTEGER                                         [health in this world]
+    str             INTEGER                                         [strength in this world]
+    def             INTEGER                                         [defense in this world]
+    mp_rec          INTEGER                                         [MP recovery in this world]
+    exp             INTEGER                                         [experience value in this world]
+
+CharacterStats_Reward:
+    stat_world_id   INTEGER         Primary Key     Foreign Key     [references CharacterStats_World.stat_profile_id]
+    item_id         INTEGER         Primary Key     Foreign Key     [dropped item]
+    quantity        INTEGER                                         [how many drop]
+    drop_chance     DECIMAL(5,2)                                    [percent chance to drop]
+    [compound primary key of stat_world_id + item_id]
+
+Stats_Attacks:
+    stat_profile_id INTEGER         Primary Key     Foreign Key     [stats profile]
+    attack_id       INTEGER         Primary Key                     [attack identifier]
+    [compound primary key of stat_profile_id + attack_id]
+
+Attack_Localization:
+    attack_id       INTEGER         Primary Key     Foreign Key     [attack]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(50)                                    [plaintext attack name]
+    description     NVARCHAR(255)                                   [plaintext attack description]
+    [compound primary key of attack_id + locale_id]
+
+
+World:
+    world_id        INTEGER         Primary Key     [Unique Identifier]
+    artwork         BLOB                            [world image]
+
+World_Localization:
+    world_id        INTEGER         Primary Key     Foreign Key     [world]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(20)                                    [plaintext world name]
+    logo            BLOB                                            [world logo]
+    origin          VARCHAR(50)                                     [origin label for this world]
+    [compound primary key of world_id + locale_id]
+
+World_Char_Inclusion:
+    world_id        INTEGER         Primary Key     Foreign Key     [world]
+    char_id         INTEGER         Primary Key     Foreign Key     [character who appears there]
+    [compound primary key of world_id + char_id]
+
+World_Enemy_Inclusion:
+    world_id        INTEGER         Primary Key     Foreign Key     [world]
+    enemy_id        INTEGER         Primary Key     Foreign Key     [enemy who appears there]
+    [compound primary key of world_id + enemy_id]
+
+Area:
+    world_id        INTEGER         Primary Key     Foreign Key     [parent world]
+    area_id         INTEGER         Primary Key                     [area identifier within the world]
+    [compound primary key of world_id + area_id]
+
+Area_Name:
+    area_id         INTEGER         Primary Key     Foreign Key     [area]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(20)                                    [plaintext area name]
+    [compound primary key of area_id + locale_id]
+
+Item_Location:
+    area_id         INTEGER         Primary Key     Foreign Key     [area]
+    item_id         INTEGER         Primary Key     Foreign Key     [item found there]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    how_to_obtain   TEXT                                            [plaintext instructions for finding it]
+    [compound primary key of area_id + item_id + locale_id]
+
+Trinity_Mark:
+    area_id         INTEGER         Primary Key     Foreign Key     [area]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    reward          VARCHAR(105)    Primary Key                     [reward text]
+    location        VARCHAR(150)                                    [where the mark is]
+    color           TINYINT                                         [0=blue, 1=red, 2=green, 3=yellow, 4=white]
+    [compound primary key of area_id + locale_id + reward]
+
+
+Synthesis_List:
+    list_id         INTEGER         Primary Key     [Unique Identifier]
+    unlock_after    INTEGER                         [value that gates when this list unlocks]
+
+Synthesis_Recipe:
+    recipe_id               INTEGER     Primary Key                     [Unique Identifier]
+    list_id                 INTEGER     Foreign Key                     [synthesis list this recipe belongs to]
+    reward_item_id          INTEGER     Foreign Key     Unique  Nullable    [crafted item]
+    reward_accessory_id     INTEGER     Foreign Key     Unique  Nullable    [crafted accessory]
+    reward_weapon_id        INTEGER     Foreign Key     Unique  Nullable    [crafted weapon]
+
+Synthesis_LineItem:
+    recipe_id       INTEGER         Primary Key     Foreign Key     [recipe]
+    item_id         INTEGER         Primary Key     Foreign Key     [ingredient item]
+    quantity        INTEGER                                         [how many of that ingredient]
+    [compound primary key of recipe_id + item_id]
+
+
+Gummi_Block:
+    g_block_id      INTEGER         Primary Key                     [Unique Identifier]
+    placement_limit INTEGER                                         [how many of this block can be placed]
+    price           INTEGER                         Nullable        [shop price]
+    sizeX           TINYINT                         Nullable        [width]
+    sizeY           TINYINT                         Nullable        [height]
+    sizeZ           TINYINT                         Nullable        [depth]
+    armor           INTEGER                         Nullable        [armor stat]
+    power           INTEGER                         Nullable        [power stat]
+    handling        INTEGER                         Nullable        [handling stat]
+    shape           TINYINT                         Nullable        [0=cube, 1=wedge, 2=pyramid, 3=cylinder, 4=pie, 5=rounded_corner, 6=cone, 7=dome]
+
+Gummi_Block_Localization:
+    g_block_id      INTEGER         Primary Key     Foreign Key     [gummi block]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(20)                                    [plaintext block name]
+    description     NVARCHAR(255)                                   [plaintext block description]
+    availability    NVARCHAR(255)                   Nullable        [where or when the block is available]
+    [compound primary key of g_block_id + locale_id]
+
+Gummi_Ship:
+    g_ship_id       INTEGER         Primary Key                     [Unique Identifier]
+    route_source    INTEGER         Foreign Key     Nullable        [world the route starts from]
+    route_dest      INTEGER         Foreign Key     Nullable        [world the route ends at]
+
+Gummi_Ship_Localization:
+    g_ship_id       INTEGER         Primary Key     Foreign Key     [gummi ship]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    how_to_obtain   NVARCHAR(200)                                   [plaintext instructions for obtaining the ship]
+    [compound primary key of g_ship_id + locale_id]
+
+
+Enemy:
+    enemy_id        INTEGER         Primary Key                     [Unique Identifier]
+    type            TINYINT                         Nullable        [0=somebody, 1=emblem_heartless, 2=pureblood_heartless]
+    artwork         BLOB                            Nullable        [enemy image]
+    boss            TINYINT                                         [is this a boss? boolean; 0=false 1=true]
+
+Enemy_Localization:
+    enemy_id        INTEGER         Primary Key     Foreign Key     [enemy]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(30)                                    [plaintext enemy name]
+    description     TEXT                                            [plaintext enemy description]
+    [compound primary key of enemy_id + locale_id]
+
+
+Journal_Category:
+    category_id     INTEGER         Primary Key                     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(50)                                    [plaintext category name]
+    [compound primary key of category_id + locale_id]
+
+Journal_Entry:
+    category_id     INTEGER         Primary Key     Foreign Key     [journal category]
+    title           NVARCHAR(30)    Primary Key                     [entry title]
+    content         LONGTEXT                                        [entry body]
+    [compound primary key of category_id + title]
+
+Script_Section:
+    section_id      INTEGER         Primary Key                     [Unique Identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(50)                                    [plaintext section name]
+    [compound primary key of section_id + locale_id]
+
+Section_Content:
+    section_id      INTEGER         Primary Key     Foreign Key     [script section]
+    title           NVARCHAR(30)    Primary Key                     [content title]
+    content         LONGTEXT                                        [section body]
+    [compound primary key of section_id + title]
+
+
+Walkthrough:
+    walkthrough_id  INTEGER         Primary Key                     [Unique Identifier]
+    visit_num       INTEGER         Primary Key                     [which visit to the world this covers]
+    world_id        INTEGER                         Foreign Key     [world this walkthrough is for]
+    [compound primary key of walkthrough_id + visit_num]
+
+Walkthrough_Enemy:
+    walkthrough_id  INTEGER         Primary Key     Foreign Key     [walkthrough]
+    enemy_id        INTEGER         Primary Key     Foreign Key     [enemy fought in this visit]
+    [compound primary key of walkthrough_id + enemy_id]
+
+Walkthrough_Boss:
+    walkthrough_id  INTEGER         Primary Key     Foreign Key     [walkthrough]
+    enemy_id        INTEGER         Primary Key     Foreign Key     [boss fought in this visit]
+    [compound primary key of walkthrough_id + enemy_id]
+
+Walkthrough_Reward:
+    walkthrough_id          INTEGER     Primary Key     Foreign Key                 [walkthrough]
+    reward_item_id          INTEGER                     Foreign Key     Unique  Nullable    [reward item]
+    reward_accessory_id     INTEGER                     Foreign Key     Unique  Nullable    [reward accessory]
+    reward_weapon_id        INTEGER                     Foreign Key     Unique  Nullable    [reward weapon]
+
+Walkthrough_Section:
+    walkthrough_id  INTEGER         Primary Key     Foreign Key     [walkthrough]
+    section_id      INTEGER         Primary Key                     [section identifier]
+    locale_id       INTEGER         Primary Key     Foreign Key     [Language Code]
+    name            NVARCHAR(50)                                    [plaintext section name]
+    [compound primary key of walkthrough_id + section_id + locale_id]
+
+Walkthrough_Content:
+    section_id      INTEGER         Primary Key     Foreign Key     [walkthrough section]
+    title           NVARCHAR(30)    Primary Key                     [content title]
+    content         LONGTEXT                                        [section body]
+    [compound primary key of section_id + title]
