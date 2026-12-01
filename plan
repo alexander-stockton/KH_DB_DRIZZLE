@@ -27,3 +27,21 @@
             - PostgreSQL -- the database. The app uses PGlite, which is PostgreSQL embedded in the process and stored under data/kh, so there is no separate server.
             - Description -- This project builds and queries a Kingdom Hearts relational database from the terminal. Run npm install once, then npm run setup to create the schema and load Kingdom Hearts wiki data into the embedded PostgreSQL database in data/kh. Run npm run kh to open a prompt where you can count rows, read tables, run SELECT, INSERT, UPDATE, and DELETE, open the party-loadout view, call the shop-price procedure, and create or change voice actors. Type help to print every command, Shift+Enter to continue a SQL statement onto the next line, and quit or exit to close the program. Results are printed as ASCII tables.
     - all files should go into a folder called `/presentation`.
+
+5. Demo the constraint, index, join, view, stored procedure, and an UPDATE from the kh> prompt.
+    From the project folder, run `npm run kh`. The database must already be seeded (`npm run setup`).
+    Type each line at the prompt. `quit` closes the listener.
+    - CONSTRAINT. Show `item_buy_nonnegative` and `character_name_unique`, then reject a negative shop price.
+        kh> SELECT conname, pg_get_constraintdef(oid) FROM pg_constraint WHERE conname IN ('item_buy_nonnegative', 'character_name_unique')
+        kh> UPDATE Item SET buy_price = -1 WHERE item_id = 1
+        The SELECT prints both definitions. The UPDATE is rejected by item_buy_nonnegative. Potion's buy price stays the seeded value.
+    - INDEX. Show `item_name_idx` on Item_Localization.name and `enemy_boss_idx` on Enemy.boss.
+        kh> SELECT indexname, tablename, indexdef FROM pg_indexes WHERE indexname IN ('item_name_idx', 'enemy_boss_idx')
+    - JOIN query. Enemies in a world, with HP and any item drop.
+        kh> join Traverse 5
+    - VIEW. Read the party_loadout view for one character.
+        kh> view Sora
+    - STORED PROCEDURE. Call set_item_shop_price for Potion (item 1) and print the updated English row. Buy becomes 30 and sell becomes 10.
+        kh> procedure 1 30 10
+    - UPDATE query. Write Potion's shop prices back to the seeded values and print the row.
+        kh> UPDATE Item SET buy_price = 25, sell_price = 0 WHERE item_id = 1 RETURNING item_id, buy_price, sell_price
