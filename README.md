@@ -5,7 +5,7 @@ This project builds and queries a Kingdom Hearts relational database from the te
 Run every command from the project folder:
 
 ```text
-c:\Users\Alex\db_final_proj
+c:\Users\Alex\db_final_proj\
 ```
 
 Install dependencies once:
@@ -69,12 +69,12 @@ kh> create-actor "Jane Doe"
 
 Query results print as ASCII tables.
 
-| Cell | Display |
-| --- | --- |
-| Null | Blank cell |
-| BLOB | `[...]` |
+| Cell      | Display            |
+| --------- | ------------------ |
+| Null      | Blank cell         |
+| BLOB      | `[...]`            |
 | Long text | Cut off with `...` |
-| No rows | `(no rows)` |
+| No rows   | `(no rows)`        |
 
 `seed` prints each wiki page it reads, then one table per batch of rows. Large batches print the first 8 rows. The examples under each command are what you type at the `kh>` prompt.
 
@@ -184,24 +184,24 @@ Localization
 
 Allowed table names:
 
-| | | |
-| --- | --- | --- |
-| Localization | Voice_Actor | World |
-| World_Localization | Area | Area_Name |
-| Item | Item_Localization | Accessory |
-| Accessory_Localization | Weapon | Weapon_Localization |
-| Enemy | Enemy_Localization | Stats_Profile |
-| Character | Character_Name | Character_Voice_Actor |
-| Character_Metadata | Ability | Ability_User |
-| Ability_Localization | CharacterStats_World | CharacterStats_Reward |
-| Stats_Attacks | Attack_Localization | World_Char_Inclusion |
-| World_Enemy_Inclusion | Item_Location | Trinity_Mark |
-| Synthesis_List | Synthesis_Recipe | Synthesis_LineItem |
-| Gummi_Block | Gummi_Block_Localization | Gummi_Ship |
-| Gummi_Ship_Localization | Journal_Category | Journal_Entry |
-| Script_Section | Section_Content | Walkthrough |
-| Walkthrough_Enemy | Walkthrough_Boss | Walkthrough_Reward |
-| Walkthrough_Section | Walkthrough_Content | |
+|                         |                          |                       |
+| ----------------------- | ------------------------ | --------------------- |
+| Localization            | Voice_Actor              | World                 |
+| World_Localization      | Area                     | Area_Name             |
+| Item                    | Item_Localization        | Accessory             |
+| Accessory_Localization  | Weapon                   | Weapon_Localization   |
+| Enemy                   | Enemy_Localization       | Stats_Profile         |
+| Character               | Character_Name           | Character_Voice_Actor |
+| Character_Metadata      | Ability                  | Ability_User          |
+| Ability_Localization    | CharacterStats_World     | CharacterStats_Reward |
+| Stats_Attacks           | Attack_Localization      | World_Char_Inclusion  |
+| World_Enemy_Inclusion   | Item_Location            | Trinity_Mark          |
+| Synthesis_List          | Synthesis_Recipe         | Synthesis_LineItem    |
+| Gummi_Block             | Gummi_Block_Localization | Gummi_Ship            |
+| Gummi_Ship_Localization | Journal_Category         | Journal_Entry         |
+| Script_Section          | Section_Content          | Walkthrough           |
+| Walkthrough_Enemy       | Walkthrough_Boss         | Walkthrough_Reward    |
+| Walkthrough_Section     | Walkthrough_Content      |                       |
 
 BLOB columns print as `[...]`.
 
@@ -221,13 +221,13 @@ kh> join 10
 kh> join Traverse 5
 ```
 
-| Column | Meaning |
-| --- | --- |
-| `world` | World name |
-| `enemy` | Enemy name |
-| `boss` | `0` or `1` |
-| `hp` | HP from that enemy's stat row |
-| `drop` | Item name, or null when that enemy has no drop row |
+| Column       | Meaning                                              |
+| ------------ | ---------------------------------------------------- |
+| `world`      | World name                                           |
+| `enemy`      | Enemy name                                           |
+| `boss`       | `0` or `1`                                           |
+| `hp`         | HP from that enemy's stat row                        |
+| `drop`       | Item name, or null when that enemy has no drop row   |
 | `dropChance` | Percent from 0 to 100, or null when there is no drop |
 
 An enemy who appears in more than one world is repeated, once per world. Shadow and Soldier are the enemies with drop rows. Their drops are Potion and a synthesis shard. Enemies with no drop still appear, with `drop` and `dropChance` set to null.
@@ -249,12 +249,12 @@ kh> view 5
 
 The view is created by `src/db/extras.sql`. It joins `Character`, `Character_Name`, `Weapon`, `Weapon_Localization`, `Ability_User`, `Ability`, and `Ability_Localization`, all at `locale_id` 1. One row is printed per character ability.
 
-| Column | Meaning |
-| --- | --- |
-| `characterName` | English character name |
-| `weaponName` | English weapon name, or null |
-| `weaponStr` | Weapon Strength, or null |
-| `abilityName` | The ability's inventory description |
+| Column          | Meaning                             |
+| --------------- | ----------------------------------- |
+| `characterName` | English character name              |
+| `weaponName`    | English weapon name, or null        |
+| `weaponStr`     | Weapon Strength, or null            |
+| `abilityName`   | The ability's inventory description |
 
 Only characters who have at least one ability appear. After a fresh seed that is Sora, Donald, and Goofy.
 
@@ -272,12 +272,12 @@ All three arguments are required. `itemId` must be an integer of 1 or greater. `
 kh> procedure 1 30 10
 ```
 
-| Column | Meaning |
-| --- | --- |
-| `itemId` | Item id |
-| `name` | English item name |
-| `buyPrice` | Shop buy price |
-| `sellPrice` | Shop sell price |
+| Column      | Meaning           |
+| ----------- | ----------------- |
+| `itemId`    | Item id           |
+| `name`      | English item name |
+| `buyPrice`  | Shop buy price    |
+| `sellPrice` | Shop sell price   |
 
 The new prices stay in `data/kh` until the next `seed`. Seed puts the original Kingdom Hearts shop price back. Potion's buy price on the items page is 25. Sell price stays 0 when that page does not list one.
 
@@ -302,9 +302,9 @@ kh> actors Haley
 kh> actors 5
 ```
 
-| Column | Meaning |
-| --- | --- |
-| `vaId` | Voice actor id |
+| Column | Meaning          |
+| ------ | ---------------- |
+| `vaId` | Voice actor id   |
 | `name` | Voice actor name |
 
 A fresh seed loads the English and Japanese actors named on the character pages. Ids start at 1 and follow that page order.
